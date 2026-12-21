@@ -93,12 +93,21 @@ footer .wheel button{border:0;height:100%;padding:0;min-height:0;background:none
  #lever{width:44%;gap:6%}
 }
 @media(orientation:portrait) and (min-height:950px){main{width:min(calc(var(--pw) - 30px),calc((var(--ph) - 236px - var(--pad))*.75),920px)}}
+footer.rally{display:grid;grid-template-columns:22% 35% 39%;gap:2%;align-items:center}
+footer.rally #drive{position:static;width:100%;height:78%;padding:0;flex:none;font:bold clamp(15px,3vw,21px) system-ui;color:#58fcff;border:1px solid #35e0ff;box-shadow:0 0 12px #00eaff40;touch-action:none;-webkit-touch-callout:none}
+footer.rally #drive::after{content:"CTRL";display:block;font:10px system-ui;letter-spacing:1px}
+footer.rally #drive.chosen{color:#050821;box-shadow:0 0 20px #34ffedaa}
+footer.rally #drive.chosen::after{content:"ACTIF"}
+footer.rally #lever{width:100%;gap:5%;min-width:0}
+footer.rally #lever small{font-size:8px;letter-spacing:0}
+footer.rally .wheel{width:100%;max-width:calc(var(--pad)*1.25);justify-self:end;min-width:0}
+footer.rally .wheel button{min-width:0}
 </style>
 <main><header><img src="icon-96.png" alt=""><strong>TURBO <i>BITUME</i></strong><button id=sound>Son +</button><button id=info aria-label="Règles et scores">?</button><button id=pause aria-label="Pause">Ⅱ</button></header>
 <nav><button id=time>Chrono</button><button id=endless>Endurance</button><button id=tour>Rallye</button></nav>
 <section><div><small id=label>TEMPS</small><b id=clock></b></div><div><small id=unit>DISTANCE</small><span id=points></span></div><div><small>KM/H</small><span id=speed></span></div><div><small>RECORD</small><span id=record></span></div></section>
-<article><div id=strip hidden></div><button hidden id=drive>Ctrl · 4×4</button><button hidden id=wheel>Wheelie · W</button><canvas id=c width=900 height=1200></canvas><aside id=menu><h2 id=title></h2><p id=hint></p><button id=s>Démarrer</button></aside></article>
-<footer><div id="lever" role="slider" aria-label="Levier de vitesse" aria-orientation="vertical" aria-valuemin="1" aria-valuemax="5" tabindex="0"><span><small>RAPPORT</small><b id=n>1</b></span><span id=rail><span id=knob>↕</span></span></div><div class="wheel"><button id=l aria-label="Gauche"><svg aria-hidden="true" viewBox="0 0 64 108"><path d="M58 9C-8 9 -8 99 58 99" stroke="#52faff" stroke-width="15" fill="none"/><path d="M58 9C-8 9 -8 99 58 99" stroke="#1b2351" stroke-width="11" fill="none"/><path d="M9 39L39 43Q44 31 60 31V77Q44 77 39 65L9 69Z" fill="#204772" stroke="#5afcff" stroke-width="2"/><path d="M31 46L21 54L31 62" fill="none" stroke="#abffff" stroke-width="4" stroke-linecap="round"/><path d="M54 46V62" stroke="#55e8ff" stroke-width="3"/></svg></button><button id=r aria-label="Droite"><svg aria-hidden="true" viewBox="0 0 64 108"><path d="M58 9C-8 9 -8 99 58 99" stroke="#52faff" stroke-width="15" fill="none"/><path d="M58 9C-8 9 -8 99 58 99" stroke="#1b2351" stroke-width="11" fill="none"/><path d="M9 39L39 43Q44 31 60 31V77Q44 77 39 65L9 69Z" fill="#204772" stroke="#5afcff" stroke-width="2"/><path d="M31 46L21 54L31 62" fill="none" stroke="#abffff" stroke-width="4" stroke-linecap="round"/><path d="M54 46V62" stroke="#55e8ff" stroke-width="3"/></svg></button></div></footer><address>© Cyrille de Chanteloup</address></main>
+<article><div id=strip hidden></div><button hidden id=wheel>Wheelie · W</button><canvas id=c width=900 height=1200></canvas><aside id=menu><h2 id=title></h2><p id=hint></p><button id=s>Démarrer</button></aside></article>
+<footer><button hidden id=drive aria-label="Maintenir pour activer le 4×4" aria-pressed="false">4×4</button><div id="lever" role="slider" aria-label="Levier de vitesse" aria-orientation="vertical" aria-valuemin="1" aria-valuemax="5" tabindex="0"><span><small>RAPPORT</small><b id=n>1</b></span><span id=rail><span id=knob>↕</span></span></div><div class="wheel"><button id=l aria-label="Gauche"><svg aria-hidden="true" viewBox="0 0 64 108"><path d="M58 9C-8 9 -8 99 58 99" stroke="#52faff" stroke-width="15" fill="none"/><path d="M58 9C-8 9 -8 99 58 99" stroke="#1b2351" stroke-width="11" fill="none"/><path d="M9 39L39 43Q44 31 60 31V77Q44 77 39 65L9 69Z" fill="#204772" stroke="#5afcff" stroke-width="2"/><path d="M31 46L21 54L31 62" fill="none" stroke="#abffff" stroke-width="4" stroke-linecap="round"/><path d="M54 46V62" stroke="#55e8ff" stroke-width="3"/></svg></button><button id=r aria-label="Droite"><svg aria-hidden="true" viewBox="0 0 64 108"><path d="M58 9C-8 9 -8 99 58 99" stroke="#52faff" stroke-width="15" fill="none"/><path d="M58 9C-8 9 -8 99 58 99" stroke="#1b2351" stroke-width="11" fill="none"/><path d="M9 39L39 43Q44 31 60 31V77Q44 77 39 65L9 69Z" fill="#204772" stroke="#5afcff" stroke-width="2"/><path d="M31 46L21 54L31 62" fill="none" stroke="#abffff" stroke-width="4" stroke-linecap="round"/><path d="M54 46V62" stroke="#55e8ff" stroke-width="3"/></svg></button></div></footer><address>© Cyrille de Chanteloup</address></main>
 <dialog id=help><h2 id=mode></h2><p id=rules></p><p>← → Changer de voie<br>Levier à gauche ou ↑ ↓ pour changer de rapport.<br>Espace · Pause / reprise<br>Entrée · Départ</p><b>TOP 5</b><pre id=list></pre><button id=close>Fermer</button></dialog>
 <dialog id=dlg><h2>Dans le top 5 !</h2><p id=result></p><input id=ini maxlength=3 placeholder="ABC" aria-label="Initiales"> <button id=ok>Enregistrer</button></dialog>
 <script>
@@ -158,7 +167,7 @@ function driveInput(source,down){
  const active=held.size>0
  if(awd!==active){awd=active;beep(awd?670:330);hud()}
 }
-function releaseDrive(){held.clear();awd=false;$('drive').className='';$('drive').textContent='Ctrl · 4×4'}
+function releaseDrive(){held.clear();awd=false;$('drive').className='';driveButton.setAttribute('aria-pressed','false')}
 window.addEventListener('blur',releaseDrive)
 window.addEventListener('keyup',e=>{
  if(e.key==='Control')driveInput(e.code||e.key,false)
@@ -320,9 +329,9 @@ function rallyDraw(){
 }
 
 function hud(){
- $('drive').hidden=!rally||!on
+ $('drive').hidden=!rally;driveButton.parentElement.classList.toggle('rally',rally)
  $('drive').className=awd?'chosen':''
- $('drive').textContent=awd?'4×4 ACTIF':'Ctrl · 4×4'
+ driveButton.setAttribute('aria-pressed',String(awd))
 
  $('strip').hidden=chrono||!on
  $('wheel').hidden=!rally||!on
