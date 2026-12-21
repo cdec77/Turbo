@@ -1,0 +1,483 @@
+<!doctype html><html lang="fr"><meta charset=utf-8><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#08061a"><link rel=manifest href="manifest.webmanifest"><meta name="author" content="Cyrille de Chanteloup"><meta name="copyright" content="Copyright Cyrille de Chanteloup"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Turbo Bitume"><link rel="icon" href="favicon.ico"><link rel="icon" sizes="16x16" href="icon-16.png"><link rel="icon" sizes="32x32" href="icon-32.png"><link rel="icon" sizes="48x48" href="icon-48.png"><link rel="apple-touch-icon" sizes="120x120" href="icon-120.png"><link rel="apple-touch-icon" sizes="152x152" href="icon-152.png"><link rel="apple-touch-icon" sizes="167x167" href="icon-167.png"><link rel="apple-touch-icon" sizes="180x180" href="icon-180.png"><title>Turbo Bitume</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#19314a,#080d16 72%);color:white;font:14px system-ui;min-height:100dvh;display:grid;place-items:center}
+main{width:min(96vw,480px, max(295px,calc((100dvh - 222px)*.75)));padding:8px 0}
+header,footer,nav,section{display:flex;align-items:center;gap:6px;justify-content:space-between}
+strong{font:italic 1000 clamp(18px,5vw,25px) Arial;letter-spacing:-1px;margin-right:auto}
+i,b{color:#69ffe1}button,input{font:bold 14px system-ui;color:white;background:#203045;border:1px solid #354962;border-radius:11px;padding:10px;touch-action:manipulation;cursor:pointer}
+button:active{transform:scale(.96)}button:disabled{opacity:.5}nav button,footer button{flex:1}
+nav{margin:7px 0} .chosen,#s,#ok{background:#69ffe1;color:#041d22}
+section{font: bold 16px monospace;text-align:center;padding:4px 3px 9px}small{display:block;color:#abc0d7;font:10px system-ui;letter-spacing:1px}
+article{position:relative}canvas{width:100%;display:block;border-radius:16px;border:1px solid #465576}
+aside{position:absolute;top:11%;left:5%;width:90%;background:#0b1526f5;padding:14px;text-align:center;border:1px solid #425873;border-radius:14px}
+h2{font:italic 900 24px Arial;margin:0}p{line-height:1.45;color:#d4e3f5;margin:9px auto}#s{width:100%;font-size:16px}
+footer{margin-top:8px}footer button{height:56px;font-size:23px}footer div{text-align:center;width:15%;font:bold 22px monospace}
+dialog{background:#101c2c;color:white;border:1px solid #456;border-radius:14px;width:min(92vw,360px)}dialog::backdrop{background:#020811cc}input{width:90px}pre{line-height:1.8}
+#strip,#wheel{position:absolute;z-index:1;font:bold 12px system-ui}
+#strip{pointer-events:none;top:3%;left:4%;padding:6px 9px;border-radius:8px;background:#07101ced;color:#69ffe1}
+#wheel{bottom:1%;right:2%;padding:5px 10px;background:#ffca62;color:#121923}
+aside{z-index:2}nav button{padding:9px 3px}section{font-size:14px}
+#drive{touch-action:none;user-select:none;position:absolute;z-index:1;right:2%;top:2%;font-size:12px;padding:8px}#strip{font-size:11px;left:2%}#wheel{left:1%;right:auto}
+:root{color-scheme:dark;--cyan:#4cfbff;--pink:#ff45b9;--h:100vh;--w:100vw}
+@supports(height:100dvh){:root{--h:100dvh;--w:100dvw}}
+body{--ph:calc(var(--h) - env(safe-area-inset-top) - env(safe-area-inset-bottom));--pw:calc(var(--w) - env(safe-area-inset-left) - env(safe-area-inset-right));padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);min-height:var(--h);background:radial-gradient(ellipse at 10% 12%,#33105c88,transparent 58%),radial-gradient(ellipse at 92% 84%,#00365388,transparent 56%),linear-gradient(#703ba31a 1px,transparent 1px),linear-gradient(90deg,#703ba31a 1px,transparent 1px),#08061a;background-size:auto,auto,42px 42px,42px 42px,auto;font-family:system-ui,sans-serif}
+main{width:min(calc(var(--pw) - 16px),max(286px,calc((var(--ph) - 254px)*.75)),880px);padding:6px 0}
+header{gap:5px}header img{width:39px;border-radius:11px;box-shadow:0 0 16px #fa219951}
+strong,h2{font:italic 1000 clamp(16px,4.7vw,32px)/1 Arial,sans-serif;letter-spacing:-.06em;text-shadow:0 0 14px #9675ff88}
+i{color:var(--pink);text-shadow:0 0 16px #ff259982}
+button,dialog,input{background:linear-gradient(155deg,#251945,#100e29);border-color:#514178;border-radius:12px}
+button{min-height:40px;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+header button{padding:7px;min-width:35px;font-size:13px}
+button:focus-visible{outline:2px solid white;outline-offset:2px}
+button:active{border-color:var(--cyan);box-shadow:0 0 18px #3defff66}
+button:disabled{opacity:.68}
+.chosen,#s,#ok{background:linear-gradient(115deg,#66fff1,#36dfff);color:#090826;border:1px solid #aff;box-shadow:0 0 17px #19eefa44}
+nav{margin:8px 0}section{font:bold clamp(14px,3vw,23px) monospace;padding:4px 2px 10px}
+small{font:bold 10px system-ui;color:#beb3df;letter-spacing:.07em;margin-bottom:3px}
+#speed,b{color:var(--cyan);text-shadow:0 0 10px #27e9ff66}#record{color:#ff81cf}
+canvas{border:1px solid #7652bd;box-shadow:0 0 30px #741aea38;border-radius:18px}
+aside,dialog{background:linear-gradient(135deg,#21133bf7,#0b0a23fa);border:1px solid #ae6eff;box-shadow:0 10px 38px #050016aa}
+aside{top:12%;padding:clamp(13px,3vw,28px);border-radius:18px}
+h2{font-size:clamp(24px,4vw,36px);letter-spacing:-.04em}
+#hint{font-size:clamp(13px,1.8vw,17px);max-width:34ch;margin:14px auto;color:#e3ddff}
+#s{min-height:46px;font-weight:850}footer button{color:var(--cyan);border-color:#317590;font-size:26px}
+footer button:nth-last-child(-n+2){color:#ff80d3;border-color:#873273}
+address{font:normal 11px system-ui;color:#bbb0d8;text-align:center;margin-top:8px}
+#drive,#strip,#wheel{font-size:clamp(10px,1.5vw,14px)}#wheel{min-height:32px}
+@media(min-aspect-ratio: 11/10), (orientation:landscape) and (max-height:600px){
+ main{display:grid;grid-template-columns:min(40vw,420px) minmax(0,1fr);grid-template-rows:auto auto auto auto auto;gap:clamp(6px,2vh,22px) 3vw;align-content:center;align-items:center;width:min(calc(var(--pw) - 20px),calc(min(40vw,420px) + 3vw + (var(--ph) - 20px)*.75))}
+ article{grid-column:2;grid-row:1/6;width:100%}header,footer,section,nav,address{grid-column:1;margin:0}
+ strong{font-size:clamp(18px,2.2vw,27px)}header img{width:36px}
+ section{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0}
+ section div{background:#15102ee8;border:1px solid #49356d;border-radius:13px;padding:12px 0}
+ footer div{min-width:51px}footer button{padding:4px}
+}
+@media(max-height:540px) and (orientation:landscape){
+ main{grid-template-columns:min(44vw,370px) minmax(0,1fr);width:min(calc(var(--pw) - 16px),calc(min(44vw,370px) + 3vw + (var(--ph) - 16px)*.75));gap:5px 3vw}
+ header img{display:none}strong{font-size:16px}section div{padding:3px 0}section{gap:4px;font-size:15px}footer button{height:42px}
+ aside{top:6%;padding:8px}#hint{font-size:12px;margin:6px auto}h2{font-size:20px}#s{min-height:34px;padding:6px}#drive,#strip{font-size:9px;padding:4px}
+}
+@media(max-width:370px){header img{width:28px}header button{min-width:30px;padding:5px}small{font-size:9px}footer button{height:44px}}
+@media(min-height:950px) and (orientation:portrait){footer button{height:72px}button{min-height:48px}nav{margin:12px 0}main{width:min(calc(var(--pw) - 30px),calc((var(--ph) - 310px)*.75),920px)}}
+@media(orientation:portrait) and (max-height:650px){
+ main{width:min(calc(var(--pw) - 16px),max(246px,calc((var(--ph) - 222px)*.75)))}
+ header img{display:none}header strong{font-size:16px}nav{margin:4px 0}footer{margin-top:5px}footer button{height:42px}
+ section{padding:2px 0 6px;font-size:13px}address{margin-top:4px}
+ #strip,#drive{font-size:9px;padding:4px}
+}
+</style>
+<main><header><img src="icon-96.png" alt=""><strong>TURBO <i>BITUME</i></strong><button id=sound>Son +</button><button id=info aria-label="Règles et scores">?</button><button id=pause aria-label="Pause">Ⅱ</button></header>
+<nav><button id=time>Chrono</button><button id=endless>Endurance</button><button id=tour>Rallye</button></nav>
+<section><div><small id=label>TEMPS</small><b id=clock></b></div><div><small id=unit>DISTANCE</small><span id=points></span></div><div><small>KM/H</small><span id=speed></span></div><div><small>RECORD</small><span id=record></span></div></section>
+<article><div id=strip hidden></div><button hidden id=drive>Ctrl · 4×4</button><button hidden id=wheel>Wheelie · W</button><canvas id=c width=900 height=1200></canvas><aside id=menu><h2 id=title></h2><p id=hint></p><button id=s>Démarrer</button></aside></article>
+<footer><button id=l aria-label="Gauche">←</button><button id=r aria-label="Droite">→</button><div><small>RAPPORT</small><b id=n>1</b></div><button id=d aria-label="Rétrograder">−</button><button id=u aria-label="Accélérer">+</button></footer><address>© Cyrille de Chanteloup</address></main>
+<dialog id=help><h2 id=mode></h2><p id=rules></p><p>← → Changer de voie<br>↑ Accélérer · ↓ Rétrograder<br>Espace · Pause / reprise<br>Entrée · Départ</p><b>TOP 5</b><pre id=list></pre><button id=close>Fermer</button></dialog>
+<dialog id=dlg><h2>Dans le top 5 !</h2><p id=result></p><input id=ini maxlength=3 placeholder="ABC" aria-label="Initiales"> <button id=ok>Enregistrer</button></dialog>
+<script>
+const x=document.getElementById('c').getContext('2d'),$=i=>document.getElementById(i);
+let lane=1,cars=[],cans=[],score=0,lives=3,fuel=100,gear=1,on=false,road=0,gap=0,last=0,safe=0,best=0,km=0,ac;
+let top5=[],pending=0,last_i='';
+try{top5=JSON.parse(localStorage.getItem('tb-top'))||[];const old=+localStorage.getItem('tb')||0;if(!top5.length&&old)top5=[{s:old,d:''}]}catch(e){}
+best=top5[0]?.s||0;
+function beep(f,d=.06){if(!ac||mute)return;const o=ac.createOscillator(),v=ac.createGain();o.type='square';o.frequency.value=f;v.gain.value=.05;o.connect(v).connect(ac.destination);o.start();o.stop(ac.currentTime+d)}
+function car(l,y){
+ const X=45+l*70
+ x.save();x.translate(X,y)
+ function panel(c,a,b,w,h,r=1){x.fillStyle=c;x.beginPath();x.roundRect(a,b,w,h,r);x.fill()}
+ x.shadowBlur=14;x.shadowColor='#ff165f'
+ panel('#fa1653',-17,1,34,50,9);x.shadowBlur=0
+ for(const a of [-20,13])for(const b of [7,34]){panel('#080521',a,b,7,13,2);panel('#625987',a+1,b+1,5,1)}
+ const g=x.createLinearGradient(-18,0,18,0)
+ ;['#b20443','#ff4056','#ff173e','#ff5468','#ad0038'].forEach((c,i)=>g.addColorStop(i/4,c))
+ panel(g,-17,0,34,52,[11,11,6,6])
+ for(const a of [-4,1])panel('#fff5fc',a,0,3,44,0)
+ panel('#220c36',-14,13,28,30,7)
+ panel('#41eafa',-13,14,26,10,[7,7,2,2])
+ panel('#1764a1',-12,17,24,7,[6,6,2,2])
+ panel('#45dafa',-12,35,24,7,[1,1,5,5])
+ panel(g,-11,23,22,13,3)
+ for(const a of [-4,1])panel('#fff',a,23,3,13,0)
+ for(const a of [-14,7]){
+ panel('#fffde4',a,4,7,4,2);panel('#ffae60',a,46,7,3)
+ }
+ panel('#100c27',-19,43,38,4);panel('#ff7495',-19,43,38,1)
+ x.restore()
+}
+const T=[[36,52],[42,100],[16,38],[40,80],[28,42]],P=['#ff9f1c','#4ac3ff','#c58cff','#ffffff','#5fd35f','#ff8fc7'];
+function veh(o){const X=45+o.l*70,[w,h]=T[o.k],y=o.y;x.fillStyle='#080b14';
+for(const Y of o.k==2?[y-4,y+h-8]:[y+6,y+h-20])o.k==2?x.fillRect(X-4,Y,8,12):(x.fillRect(X-w/2-5,Y,w+10,14));
+x.fillStyle=o.c;x.beginPath();x.roundRect(X-w/2,y,w,h,o.k==4?14:o.k==2?8:4);x.fill();x.fillStyle='#14201b';
+if(o.k==1)x.fillRect(X-w/2,y+h-28,w,4),x.fillRect(X-14,y+h-18,28,10);
+else if(o.k==3)for(let i=10;i<h-10;i+=18)x.fillRect(X-13,y+i,26,10);
+else if(o.k==2){x.beginPath();x.arc(X,y+h/2,6,0,7);x.fill()}
+else x.fillRect(X-w/2+6,y+h/3,w-12,h/4)}
+x.scale(3,3)
+let chrono=true,paused=false,mute=false,timeLeft=100,pos=3,y=320,flash=0,key,frame=0
+let rally=false,stage=0,meters=0,serviced=false,service=0,jump=0,cool=0,won=false,notice='',ttl=0,bend=-1
+const regions=['Amérique','Afrique','Europe'],tones=['#497cc9','#db823d','#31997e']
+function announce(msg,duration=1){notice=msg;ttl=duration}
+function wheelie(){
+ if(!rally||!on||cool>0||service>0||spin>0)return
+ jump=.8;cool=4;beep(960,.13)
+}
+let awd=false,spin=0,side=1
+const held=new Set()
+function driveInput(source,down){
+ if(down){
+  if(!on||!rally)return
+  held.add(source)
+ }else held.delete(source)
+ const active=held.size>0
+ if(awd!==active){awd=active;beep(awd?670:330);hud()}
+}
+function releaseDrive(){held.clear();awd=false;$('drive').className='';$('drive').textContent='Ctrl · 4×4'}
+window.addEventListener('blur',releaseDrive)
+window.addEventListener('keyup',e=>{
+ if(e.key==='Control')driveInput(e.code||e.key,false)
+})
+const driveButton=$('drive')
+driveButton.onpointerdown=e=>{
+ if(e.button!==0)return
+ e.preventDefault()
+ driveButton.setPointerCapture(e.pointerId)
+ driveInput(e.pointerId,true)
+}
+for(const type of ['pointerup','pointercancel','lostpointercapture']){
+ driveButton.addEventListener(type,e=>driveInput(e.pointerId,false))
+}
+function zone(m){
+ if(m>865&&m<985||m>2060&&m<2200)return 'Pont'
+ if(m>110&&m<390||m>1740&&m<1990||m>2650&&m<2900)return 'Village'
+ return ['Canyon','Savane','Alpages'][stage]
+}
+function center(b){
+ const m=meters+(340-b)/6
+ let offset=0
+ for(const t of [750,2400]){
+ const d=(m-t)/100
+ if(Math.abs(d)<1)offset+=(t===750?1:-1)*36*Math.sin(Math.PI*d)**3
+ }
+ return 150+offset*(stage===1?-1:1)
+}
+function oval(c,a,b,w,h){
+ x.fillStyle=c;x.beginPath();x.ellipse(a,b,w,h,0,0,Math.PI*2);x.fill()
+}
+function scenery(a,b,v,i){
+ x.save();x.translate(a,b)
+ oval('#40242442',3,6,14,10)
+ if(v){
+ rect('#ffdda3',-11,-9,22,22)
+ if(stage===1){
+ oval('#84502a',0,1,14,14);oval('#e7aa49',-2,-2,11,11);oval('#945326',-3,-3,3,3)
+ }else{
+ rect(stage?'#9c3932':'#176178',-13,-12,26,19)
+ rect(stage?'#eb7351':'#5cb6bb',-13,-12,12,19)
+ rect('#fcdfa8',-2,-12,2,19);rect('#543b37',5,-14,4,6)
+ }
+ rect('#52372e',-3,7,6,7)
+ }else if(!stage){
+ if(i%3){rect('#265845',-3,-14,6,27);rect('#36775a',-10,-6,5,10);rect('#286543',-9,1,18,5);rect('#2f8059',6,-10,5,14)}
+ else{oval('#993c2b',0,0,14,11);oval('#f09960',-2,-4,12,8)}
+ }else if(stage===1){
+ rect('#633f24',-2,-4,4,17);oval('#62622e',0,-2,15,9);oval('#a2ac44',-4,-6,11,6)
+ }else{
+ for(let k=0;k<3;k++){
+ x.fillStyle=['#103f3b','#196154','#379567'][k];x.beginPath();x.moveTo(-12+k*2,12-k*7);x.lineTo(0,-6-k*7);x.lineTo(12-k*2,12-k*7);x.fill()
+ }}
+ x.restore()
+}
+function rallyDraw(){
+ x.save();x.textAlign='center'
+ const ground=['#d4774c','#e7b958','#75ae65'][stage]
+ rect(ground,0,0,300,400)
+ for(let b=road%96-96;b<400;b+=96){
+ const m=meters+(340-b)/6
+ if(zone(m)==='Pont'){
+ rect('#1688af',0,b,300,97)
+ for(let j=0;j<7;j++)rect('#61cdd9',j*47-12,b+14+(j*29)%65,32,2)
+ }else{
+ for(let j=0;j<12;j++)rect('#ffffff30',(j*53)%300,b+j*7,8,2)
+ }
+ }
+ for(let b=road%48-48;b<440;b+=48){
+ const m=meters+(340-b)/6,i=Math.round(m/8)
+ if(zone(m)==='Pont')continue
+ for(const q of [-1,1])scenery(center(b)+q*(108+7*Math.sin(i*q)),b+q*7,zone(m)==='Village',i)
+ }
+ function stripe(offset,width,color,dashes=[]){
+ x.beginPath()
+ for(let b=-10;b<=415;b+=5)x.lineTo(center(b)+offset,b)
+ x.strokeStyle=color;x.lineWidth=width;x.setLineDash(dashes);x.lineDashOffset=-road;x.stroke()
+ }
+ stripe(0,171,'#342b2844');stripe(0,164,'#f3d9b2');stripe(0,154,'#364354')
+ for(const q of [-1,1])stripe(q*79,4,'#e9513f',[14,14])
+ for(const a of [-38,0,38])stripe(a,1.6,'#ffffffaa',[15,18])
+ x.setLineDash([])
+ for(let b=road%24-24;b<424;b+=24){
+ const m=meters+(340-b)/6
+ if(zone(m)==='Pont'){
+ rect('#a3beca44',center(b)-78,b,156,2)
+ for(const q of [-1,1]){
+ const a=center(b)+q*81
+ rect('#273849',a-4,b,8,25);rect('#c4d6dc',a-2,b,4,25);rect('#ffbb48',a-5,b,10,6)
+ }
+ }
+ if(m>1320&&m<1680&&!serviced)rect('#37e9ae55',center(b)+38,b,38,25)
+ }
+ if(meters>=1250&&meters<1680&&!serviced){
+ rect('#0b3934',232,172,65,26);x.fillStyle='#78ffdf';x.font='bold 12px system-ui';x.fillText('STAND',264,189)
+ }
+ for(const o of cars){
+ const h=o.kind==='car'?T[o.k][1]:44
+ x.save();x.translate(center(o.y+h/2)+(o.l-1.5)*38,o.y+h/2)
+ if(['water','mud'].includes(o.kind)){
+ const wet=o.kind==='water'
+ oval('#151d28',0,0,18,21);oval(wet?'#269cef':'#914626',0,0,17,20)
+ for(let j=0;j<3;j++)oval(wet?'#a1f3ff':'#e69253',j===1?4:-4,j*10-10,8,2)
+ }else{
+ x.scale(.62,1);if(o.kind==='wreck')x.rotate(.5)
+ x.translate(-45,-h/2)
+ veh({...o,l:0,y:0,k:o.kind==='wreck'?0:o.k})
+ if(o.kind==='wreck')rect('#ff9122',26,19,38,8)
+ }
+ x.restore()
+ }
+ const a=center(345)+(pos-1.5)*38
+ x.save();x.translate(a,346)
+ if(spin>0){
+ const f=Math.sin(Math.PI*(1-spin))
+ x.translate((center(345)+side*106-a)*f,0);x.rotate(6.28*f)
+ }else x.rotate(Math.atan((center(335)-center(355))/20))
+ if(safe>0&&Math.floor(safe*10)%2)x.globalAlpha=.6
+ x.scale(jump>0?.86:.72,jump>0?1.12:.9)
+ if(awd)rect('#65ffe8',-23,-28,46,56)
+ car(-45/70,-26);rect('#fff',-2,-26,4,14);rect('#161d28',-20,18,40,4)
+ x.restore()
+ const curve=meters<750?750:2400
+ const msg=spin>0?'Sortie de route · −1 vie':service?'Ravitaillement…':!serviced&&meters>=1000&&meters<=1680?(meters<1320?'Stand à '+Math.ceil(1320-meters)+' m →':'À droite → rapport 1 ou 2'):meters<curve&&curve-meters<250?'Virage · rapport ≤ 3':ttl>0?notice:''
+ if(msg){rect('#081528ed',26,48,248,26);x.fillStyle='#ffda81';x.font='bold 14px system-ui';x.fillText(msg,150,66)}
+ rect('#081528',10,396,280,4);rect('#69ffe1',10,396,280*meters/3000,4)
+ x.restore()
+}
+
+function hud(){
+ $('drive').hidden=!rally||!on
+ $('drive').className=awd?'chosen':''
+ $('drive').textContent=awd?'4×4 ACTIF':'Ctrl · 4×4'
+
+ $('strip').hidden=chrono||!on
+ $('wheel').hidden=!rally||!on
+ if(rally){
+ $('wheel').disabled=cool>0||service>0
+ $('wheel').textContent=cool>0?'W · '+Math.ceil(cool)+' s':'Wheelie · W'
+ $('strip').textContent=regions[stage]+' · '+Math.floor(meters)+' m · '+zone(meters)
+ }else if(!chrono)$('strip').textContent='×'+gear+'  ·  +'+gear*15+' pts/s'
+
+ $('clock').textContent=chrono?Math.ceil(timeLeft)+' s':'♥'.repeat(lives)+' '+Math.ceil(fuel)+'%'
+ $('points').textContent=Math.floor(score)+(chrono?' m':'')
+ $('speed').textContent=on&&!service&&!spin?Math.round(speed()):0
+ $('record').textContent=best
+ $('n').textContent=gear
+}
+function speed(){return rally?awd?90:60+36*gear:chrono?40+40*gear:(150+Math.min(score,3000)/15)*(.6+gear*.3)*.6}
+function selectMode(value){
+ if(on||paused)return
+ rally=value==='tour';chrono=value===true;key=rally?'tb-rally':chrono?'tb-chrono':'tb-top'
+ try{top5=JSON.parse(localStorage.getItem(key))||[];if(!chrono&&!rally&&!top5.length&&+localStorage.tb)top5.push({s:+localStorage.tb})}catch{top5=[]}
+ best=top5[0]?.s||0
+ $('time').className=chrono?'chosen':'';$('endless').className=chrono||rally?'':'chosen';$('tour').className=rally?'chosen':''
+ $('label').textContent=chrono?'TEMPS':'VIES · ESSENCE'
+ $('unit').textContent=chrono?'DISTANCE':'SCORE'
+ $('title').textContent=rally?'RALLYE MONDIAL':chrono?'100 SECONDES':'ENDURANCE'
+ $('hint').textContent=rally?'Amérique · Afrique · Europe<br>Maintenez Ctrl ou le bouton 4×4 sur l’eau et la boue. Sinon, vous perdez une vie. Stand à droite à mi-parcours.':chrono?'Sortez des stands avec ← puis utilisez + pour aller le plus loin possible.':'Accélérez pour gagner de 15 à 75 points par seconde. Collectez les bidons verts.'
+ reset();draw();hud()
+}
+function reset(){
+ releaseDrive();spin=0
+ stage=meters=service=jump=cool=ttl=0;serviced=won=false;bend=-1
+ lane=pos=chrono?3:1;y=320;score=road=km=safe=flash=0;gap=10;gear=1;lives=3;fuel=timeLeft=100;cars=[];cans=[]
+}
+function run(){
+ if(on||$('dlg').open||$('help').open)return
+ if(!paused)reset()
+ try{ac ||= new AudioContext();ac.resume()}catch{}
+ on=true;paused=false;$('menu').hidden=true
+ $('tour').disabled=$('time').disabled=$('endless').disabled=true
+ last=performance.now();beep(820,.13);frame=requestAnimationFrame(loop)
+}
+function stop(title,hint){
+ releaseDrive()
+ on=false;cancelAnimationFrame(frame);$('menu').hidden=false
+ $('title').textContent=title;$('hint').textContent=hint;$('s').textContent=paused?'Reprendre':'Rejouer'
+ $('tour').disabled=$('time').disabled=$('endless').disabled=paused
+}
+function pauseGame(){if(on){paused=true;stop('PAUSE',chrono?'Les stands à droite sont une zone sûre.':'Gardez un œil sur le carburant.')}else if(paused)run()}
+function finish(){
+ const n=Math.floor(score),message=chrono?n+' m parcourus':n+' points · '+km.toFixed(2)+' km'
+ stop(won?'RALLYE TERMINÉ':chrono?'TEMPS ÉCOULÉ':lives?'PANNE SÈCHE':'ACCIDENT',rally?regions[stage]+' · '+message:message);beep(150,.35)
+ if(n>0&&(top5.length<5||n>top5[4].s)){
+ pending=n;$('result').textContent=message;$('ini').value=last_i;$('dlg').showModal();$('ini').focus()}
+}
+function save(){
+ last_i=$('ini').value.trim().toUpperCase()||'---'
+ top5.push({s:pending,i:last_i,d:new Date().toLocaleDateString('fr-FR')})
+ top5.sort((a,b)=>b.s-a.s);top5=top5.slice(0,5);best=top5[0].s
+ try{localStorage.setItem(key,JSON.stringify(top5))}catch{}
+ $('dlg').close();hud()
+}
+function control(id){
+ if(!on||spin>0||service>0)return
+ if(id==='l'||id==='r')lane=Math.max(0,Math.min(3,lane+(id==='l'?-1:1)))
+ else gear=Math.max(1,Math.min(5,gear+(id==='u'?1:-1)))
+ beep(180+gear*70,.035)
+}
+function rallyStep(dt){
+ if(spin>0){
+ spin=Math.max(0,spin-dt)
+ if(!spin&&!lives)finish()
+ return
+ }
+ ttl-=dt;safe-=dt;cool-=dt;jump-=dt
+ if(service>0){
+ service=Math.max(0,service-dt);fuel=Math.min(100,fuel+60*dt)
+ if(!service){fuel=100;safe=1;announce('Plein effectué · +250');score+=250}
+ return
+ }
+ const dist=speed()/3.6*dt
+ meters+=dist;km+=dist/1000;score+=dist*.5;fuel=Math.max(0,fuel-dist/22)
+ road+=dist*6;gap-=dist*6
+ pos+=(lane-pos)*Math.min(1,dt*22)
+ if(!serviced&&meters>=1320&&meters<=1680&&lane===3&&gear<=2&&jump<=0){
+ serviced=true;service=2;pos=3;cars=[];beep(530);return
+ }
+ const turn=meters>=2400?1:meters>=750?0:-1
+ if(turn>bend){
+ bend=turn
+ if(gear>3){gear=2;fuel=Math.max(0,fuel-6);announce('Dérapage · −6 %');beep(85,.3)}
+ else{score+=100;announce('Virage réussi · +100')}
+ }
+ if(gap<=0){
+ if(meters<1150||meters>1700){
+ const k=Math.floor(Math.random()*5)
+ cars.push({l:Math.floor(Math.random()*4),y:-100,k,c:P[Math.floor(Math.random()*6)],kind:Math.random()<.45?(Math.random()<.5?'water':'mud'):Math.random()<.45?'wreck':'car'})
+ }
+ gap=300-stage*40
+ }
+ for(const o of cars){
+ o.y+=dist*(o.kind==='car'?4.5:6)
+ const h=o.kind==='car'?T[o.k][1]:44
+ if(o.kind==='water'||o.kind==='mud'){
+ if(o.l!==lane||o.y+h<=y+3||o.y>=y+49)continue
+ o.y=500
+ if(awd){score+=80;announce('4×4 · +80',.6);continue}
+ lives--;side=lane<2?-1:1;spin=1;safe=1;gear=1;jump=0;beep(78,.45);return
+ }
+ if(!safeHit(o,h))continue
+ if(jump>0){score+=125;announce('Wheelie · +125',.6)}
+ else{lives--;safe=1.6;gear=1;announce('Choc · −1 vie');beep(65,.3)}
+ o.y=500
+ }
+ cars=cars.filter(o=>o.y<400)
+ if(!lives||fuel<=0){finish();return}
+ if(meters>=3000){
+ score+=500;km=(stage+1)*3
+ if(stage===2){won=true;meters=3000;finish();return}
+ stage++;meters=road=gap=0;fuel=100;cars=[];serviced=false;bend=-1
+ announce(regions[stage]+' · Étape '+(stage+1)+'/3',2);beep(900,.3)
+ }
+}
+function safeHit(o,h){return safe<=0&&o.l===lane&&o.y+h>y+3&&o.y<y+49}
+function step(dt){
+ if(rally)return rallyStep(dt)
+ const v=speed()/.6
+ road+=v*dt;gap-=v*dt;safe-=dt;flash-=dt
+ pos+=Math.sign(lane-pos)*Math.min(Math.abs(lane-pos),dt*12)
+ y+=((chrono?320-39*(gear-1):320)-y)*Math.min(1,dt*10)
+ if(chrono){
+ const elapsed=Math.min(dt,timeLeft);timeLeft-=elapsed
+ if(lane!==3)score+=elapsed*speed()/3.6
+ }else{score+=15*gear*dt;fuel=Math.max(0,fuel-dt*(2.5+gear*.6));km+=v*dt/2000}
+ if(gap<=0){
+ const l=Math.floor(Math.random()*(chrono?3:4)),k=Math.floor(Math.random()*5)
+ cars.push({l,k,c:P[Math.floor(Math.random()*6)],y:-T[k][1]})
+ if(!chrono&&Math.random()<.18)cans.push({l:(l+1)%4,y:-60})
+ gap=chrono?205:170
+ }
+ for(const o of cars){
+ o.y+=v*.75*dt
+ if(safe<=0&&o.l===lane&&o.y+T[o.k][1]>y+3&&o.y<y+49){
+ if(chrono){lane=pos=3;timeLeft=Math.max(0,timeLeft-2);flash=.7}
+ else{lives--;safe=1.5}
+ o.y=999;beep(65,.3)
+ }}
+ for(const o of cans){o.y+=v*.75*dt;if(o.l===lane&&o.y+30>320&&o.y<372){fuel=Math.min(100,fuel+30);o.y=999;beep(1200,.12)}}
+ while(cars.length&&cars[0].y>400)cars.shift()
+ while(cans.length&&cans[0].y>400)cans.shift()
+ if(timeLeft<=0||fuel<=0||lives<=0)finish()
+}
+const asphalt=x.createLinearGradient(0,0,300,0)
+;['#211437','#151433','#24204a','#151433','#211437'].forEach((c,i)=>asphalt.addColorStop(i/4,c))
+function rect(c,a,b,w,h){x.fillStyle=c;x.fillRect(a,b,w,h)}
+function draw(){
+ if(rally)return rallyDraw()
+ rect(asphalt,0,0,300,400)
+ if(chrono){
+ rect('#072e43',220,0,70,400)
+ x.fillStyle='#327078'
+ for(let i=road%56-56;i<400;i+=56){x.beginPath();x.moveTo(235,i);x.lineTo(255,i-11);x.lineTo(275,i);x.lineTo(275,i+5);x.lineTo(255,i-6);x.lineTo(235,i+5);x.fill()}
+ x.font='bold 12px monospace';x.textAlign='center';rect('#102d37',222,8,66,21);x.fillStyle='#69ffe1';x.fillText('STANDS',255,23)
+ }
+ for(let a of [10,290]){
+ x.save();x.shadowBlur=22;x.shadowColor='#12ffff';rect('#40f8ff',a-2,0,4,400);x.restore()
+ for(let b=road%48-48;b<400;b+=48)rect('#ff42c7',a-2,b,4,24)
+ }
+ for(let a of [80,150,220])for(let b=road%60-60;b<400;b+=60)rect(a===220&&chrono?'#62efda':'#968ade',a-1,b,2,27)
+ if(road<130)for(let i=0;i<(chrono?20:27);i++)rect('#eaefff',12+i*10,290+road+i%2*10,10,10)
+ cars.forEach(veh)
+ x.textAlign='center';x.font='bold 16px monospace'
+ for(const o of cans){rect('#69ffe1',32+o.l*70,o.y,26,30);x.fillStyle='#132436';x.fillText('E',45+o.l*70,o.y+21)}
+ if(safe<=0||(safe*10|0)%2){
+ const a=45+pos*70
+ const light=x.createLinearGradient(0,y-76,0,y);light.addColorStop(0,'#fffada00');light.addColorStop(1,'#fffada60')
+ for(const d of [-10,10]){x.fillStyle=light;x.beginPath();x.moveTo(a+d,y+4);x.lineTo(a+d-16,y-76);x.lineTo(a+d+16,y-76);x.fill();rect('#ff354644',a+d-3,y+50,6,gear*5)}
+ x.save()
+ if(jump>0){rect('#03091299',a-21,y+12,42,50);x.translate(a,y+52);x.scale(1.18,1.25);x.translate(-a,-y-52)}
+ car(pos,y);x.restore()
+ }
+ if(flash>0){rect('#9b2039',224,36,62,24);x.fillStyle='#fff';x.fillText('−2 s',255,54)}
+}
+function loop(t){
+ let dt=Math.min(.25,Math.max(0,(t-last)/1000));last=t
+ while(dt>0&&on){const part=Math.min(dt,1/60);step(part);dt-=part}
+ draw();hud();if(on)frame=requestAnimationFrame(loop)
+}
+$('tour').onclick=()=>selectMode('tour');$('wheel').onclick=wheelie;$('s').onclick=run;$('pause').onclick=pauseGame;$('ok').onclick=save
+$('time').onclick=()=>selectMode(true);$('endless').onclick=()=>selectMode(false)
+$('sound').onclick=()=>{$('sound').textContent=(mute=!mute)?'Son −':'Son +'}
+$('info').onclick=()=>{
+ if(on)pauseGame()
+ $('mode').textContent=rally?'RALLYE MONDIAL':chrono?'CHRONO':'ENDURANCE'
+ $('rules').textContent=rally?'Trois étapes de 3 km, trois vies au total. Entre 1 320 et 1 680 m, roulez à droite en 1ʳᵉ ou 2ᵉ pour un arrêt de 2 s. Rétrogradez en 3ᵉ ou moins avant les virages. Maintenez Ctrl ou le bouton 4×4 pour rouler en 4×4 (90 km/h). Relâchez pour reprendre votre vitesse. Eau et boue sans 4×4 = sortie de route et perte d’une vie, même en saut. W permet de franchir les épaves et le trafic.':chrono?'100 secondes pour parcourir la plus grande distance. Aux stands, le chrono tourne mais la distance reste fixe. Un choc coûte 2 secondes et vous renvoie aux stands. Les rapports élevés avancent la voiture.':'De 15 pts/s en 1ʳᵉ à 75 pts/s en 5ᵉ. Trois vies. Un choc coûte une vie. Les bidons E rendent 30 % de carburant. Plus le rapport est élevé, plus la consommation augmente.'
+ $('list').textContent=top5.map((e,i)=>(i+1)+'  '+(e.i||'---').padEnd(4)+' '+String(e.s).padStart(6)+'  '+(e.d||'')).join('\n')||'Aucune course enregistrée'
+ $('help').showModal()
+}
+$('close').onclick=()=>$('help').close()
+for(const id of ['l','r','u','d']){
+ $(id).onpointerdown=e=>{e.preventDefault();control(id)}
+ $(id).onclick=e=>{if(!e.detail)control(id)}
+}
+onkeydown=e=>{
+ if($('dlg').open){if(e.key==='Enter'){e.preventDefault();save()}return}
+ if($('help').open)return
+ if(e.code==="KeyW"&&!e.repeat)wheelie();
+ if(rally&&on&&e.key==='Control'){e.preventDefault();if(!e.repeat)driveInput(e.code||e.key,true);return}
+ if(rally&&e.key==='-'){e.preventDefault();if(!e.repeat)control('d');return}
+ const id={ArrowLeft:'l',ArrowRight:'r',ArrowUp:'u',ArrowDown:'d'}[e.key]
+ if(id||e.code==='Space'||e.key==='Enter'){
+ e.preventDefault();if(e.repeat)return
+ if(id)control(id);else if(e.code==='Space')pauseGame();else run()
+ }}
+document.onvisibilitychange=()=>{if(document.hidden&&on)pauseGame()}
+selectMode(true)
+if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js')
+</script></html>
