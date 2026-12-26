@@ -131,13 +131,28 @@ nav button{min-width:0;font-size:clamp(10px,2.9vw,14px);padding-inline:1px}
 #salon.finish .standing strong{font-size:clamp(11px,3.8vw,20px)}
 #salon.finish #results .standing span:last-child{font-size:clamp(11px,3.6vw,19px)}
 @media(max-height:700px){#salon.finish{padding:10px}.standing{padding:3px;margin:3px}.winner{font-size:29px}#results>b{margin-bottom:6px}}
+
+footer,footer.rally{display:grid;grid-template-columns:29% 38% 29%;gap:2%;align-items:center}
+footer.rally{grid-template-columns:22% 20% 30% 22%}
+footer #lever,footer.rally #lever{width:100%;max-width:176px;justify-self:center;gap:6%}
+footer #l,footer #r{width:100%;height:100%;min-width:0;min-height:0;touch-action:none;padding:0;display:grid;place-items:center;border:1px solid #28758d;background:linear-gradient(145deg,#102540,#100927);border-radius:24px}
+footer #l svg,footer #r svg{display:block;width:100%;height:calc(var(--pad)*.86);pointer-events:none;filter:drop-shadow(0 0 4px #21faff66)}
+footer #l:active,footer #r:active{background:#00536b;box-shadow:0 0 20px #10fefe66}
+footer.rally #lever small{display:none}
+footer.rally #lever #rail{width:52%}
+#shareRoom,#inviteURL{width:100%;font-size:14px}
+#shareRoom{border-color:#52faff;color:#52faff}
+#inviteURL{font-size:12px}
+#salon.invite #create{display:none}
+#salon.invite #join{background:#65ffff;color:#100829}
+@media(max-width:360px),(max-height:420px){footer #lever small{display:none}footer #lever #rail{width:48%}}
 </style>
 <main><header><img src="icon-96.png" alt=""><strong>TURBO <i>RACER</i></strong><button id=sound>Son +</button><button id=info aria-label="Règles et scores">?</button><button id=pause aria-label="Pause">Ⅱ</button></header>
 <nav><button id=time>Chrono</button><button id=endless>Endurance</button><button id=tour>Rallye</button><button id="online">En ligne</button></nav>
 <section><div><small id=label>TEMPS</small><b id=clock></b></div><div><small id=unit>DISTANCE</small><span id=points></span></div><div><small>KM/H</small><span id=speed></span></div><div><small>RECORD</small><span id=record></span></div></section>
 <article><div id=strip hidden></div><button hidden id=wheel>Wheelie · W</button><canvas id=c width=900 height=1200></canvas><aside id=menu><h2 id=title></h2><p id=hint></p><button id=s>Démarrer</button></aside></article>
-<footer><button hidden id=drive aria-label="Maintenir pour activer le 4×4" aria-pressed="false">4×4</button><div id="lever" role="slider" aria-label="Levier de vitesse" aria-orientation="vertical" aria-valuemin="1" aria-valuemax="5" tabindex="0"><span><small>RAPPORT</small><b id=n>1</b></span><span id=rail><span id=knob>↕</span></span></div><div class="wheel"><button id=l aria-label="Gauche"><svg aria-hidden="true" viewBox="0 0 64 108"><path d="M58 9C-8 9 -8 99 58 99" stroke="#52faff" stroke-width="15" fill="none"/><path d="M58 9C-8 9 -8 99 58 99" stroke="#1b2351" stroke-width="11" fill="none"/><path d="M9 39L39 43Q44 31 60 31V77Q44 77 39 65L9 69Z" fill="#204772" stroke="#5afcff" stroke-width="2"/><path d="M31 46L21 54L31 62" fill="none" stroke="#abffff" stroke-width="4" stroke-linecap="round"/><path d="M54 46V62" stroke="#55e8ff" stroke-width="3"/></svg></button><button id=r aria-label="Droite"><svg aria-hidden="true" viewBox="0 0 64 108"><path d="M58 9C-8 9 -8 99 58 99" stroke="#52faff" stroke-width="15" fill="none"/><path d="M58 9C-8 9 -8 99 58 99" stroke="#1b2351" stroke-width="11" fill="none"/><path d="M9 39L39 43Q44 31 60 31V77Q44 77 39 65L9 69Z" fill="#204772" stroke="#5afcff" stroke-width="2"/><path d="M31 46L21 54L31 62" fill="none" stroke="#abffff" stroke-width="4" stroke-linecap="round"/><path d="M54 46V62" stroke="#55e8ff" stroke-width="3"/></svg></button></div></footer><address>© Cyrille de Chanteloup</address></main>
-<dialog id=help><h2 id=mode></h2><p id=rules></p><p>← → Changer de voie<br>Levier à gauche ou ↑ ↓ pour changer de rapport.<br>Espace · Pause / reprise<br>Entrée · Départ</p><b>TOP 5</b><pre id=list></pre><button id=close>Fermer</button></dialog>
+<footer><button id=l aria-label="Gauche"><svg aria-hidden="true" viewBox="0 0 64 108"><path d="M58 9C-8 9 -8 99 58 99" stroke="#52faff" stroke-width="15" fill="none"/><path d="M58 9C-8 9 -8 99 58 99" stroke="#1b2351" stroke-width="11" fill="none"/><path d="M9 39L39 43Q44 31 60 31V77Q44 77 39 65L9 69Z" fill="#204772" stroke="#5afcff" stroke-width="2"/><path d="M31 46L21 54L31 62" fill="none" stroke="#abffff" stroke-width="4" stroke-linecap="round"/><path d="M54 46V62" stroke="#55e8ff" stroke-width="3"/></svg></button><button hidden id=drive aria-label="Maintenir pour activer le 4×4" aria-pressed="false">4×4</button><div id="lever" role="slider" aria-label="Levier de vitesse" aria-orientation="vertical" aria-valuemin="1" aria-valuemax="5" tabindex="0"><span><small>RAPPORT</small><b id=n>1</b></span><span id=rail><span id=knob>↕</span></span></div><button id=r aria-label="Droite"><svg aria-hidden="true" viewBox="0 0 64 108"><path d="M58 9C-8 9 -8 99 58 99" stroke="#52faff" stroke-width="15" fill="none"/><path d="M58 9C-8 9 -8 99 58 99" stroke="#1b2351" stroke-width="11" fill="none"/><path d="M9 39L39 43Q44 31 60 31V77Q44 77 39 65L9 69Z" fill="#204772" stroke="#5afcff" stroke-width="2"/><path d="M31 46L21 54L31 62" fill="none" stroke="#abffff" stroke-width="4" stroke-linecap="round"/><path d="M54 46V62" stroke="#55e8ff" stroke-width="3"/></svg></button></footer><address>© Cyrille de Chanteloup</address></main>
+<dialog id=help><h2 id=mode></h2><p id=rules></p><p>← → Changer de voie<br>Levier au centre ou ↑ ↓ pour changer de rapport.<br>Espace · Pause / reprise<br>Entrée · Départ</p><b>TOP 5</b><pre id=list></pre><button id=close>Fermer</button></dialog>
 <dialog id=dlg><h2>Dans le top 5 !</h2><p id=result></p><input id=ini maxlength=3 placeholder="ABC" aria-label="Initiales"> <button id=ok>Enregistrer</button></dialog>
 <dialog id="salon">
 <h2>TURBO <i>RACER</i></h2>
@@ -147,7 +162,7 @@ nav button{min-width:0;font-size:clamp(10px,2.9vw,14px);padding-inline:1px}
 <button id="create" class="chosen">Créer un salon</button>
 <div class="joinrow"><input id="pin" maxlength="6" aria-label="Code du salon" placeholder="CODE"><button id="join">Rejoindre</button></div>
 </div>
-<div id="waiting" hidden><small>CODE DU SALON</small><button id="copyCode" title="Copier le code"></button><p id="roster"></p><button id="go" class="chosen">Lancer la course</button></div>
+<div id="waiting" hidden><small>CODE DU SALON</small><button id="copyCode" title="Copier le code"></button><button id="shareRoom">Partager le lien du salon</button><input id="inviteURL" aria-label="Lien du salon" readonly hidden><p id="roster"></p><button id="go" class="chosen">Lancer la course</button></div>
 <p id="status" role="status"></p><button id="leave">Retour</button>
 </dialog>
 <script src="peerjs.min.js"></script><script>
@@ -703,6 +718,12 @@ function roster(){
  statusLine(session.phase==='end'?'Victoire · '+sorted.filter(p=>!p.out&&p.m===sorted[0].m).map(p=>p.name).join(' et '):host?'Partagez le code et gardez cette fenêtre ouverte.':'En attente du départ…')
 }
 function exitRoom(error=''){
+ $('inviteURL').hidden=true
+ if(!error){
+  dialog.classList.remove('invite')
+  $('pin').value=''
+  if(location.hash.startsWith('#salon='))history.replaceState(null,'',location.pathname+location.search)
+ }
  dialog.classList.remove('finish');$('results').replaceChildren();$('record').parentElement.querySelector('small').textContent='RECORD'
  clearInterval(timer);clearTimeout(deadline);cancelAnimationFrame(renderID)
  const old=peer;peer=null;link=null;clients.clear();old?.destroy()
@@ -768,7 +789,7 @@ function connectRoom(owner){
  host=owner;selfID=owner?0:-1
  $('create').disabled=$('join').disabled=true
  statusLine('Connexion au salon…')
- const target='turboracer-v1-'+room
+ const target='turboracer-v2-'+room
  let current
  try{current=peer=new Peer(owner?target:undefined,{secure:true})}catch{return exitRoom('Connexion WebRTC impossible.')}
  deadline=setTimeout(()=>exitRoom('Délai dépassé. Vérifiez le réseau et le code.'),20000)
@@ -812,14 +833,25 @@ function steer(id,key){
 }
 function raceInput(key){if(host)steer(0,key);else send(link,{key})}
 function pace(p){return p.h?72+p.g*30:0}
-// Deterministic rows of traffic, shared by every driver.
+// Same seeded traffic for each driver. Each 60 m sector has staggered vehicles.
+const trafficCache=new Map()
 function obstacles(row){
- let seed=(session.seed+row*17431)>>>0
- function rnd(n){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return Math.floor(seed/4294967296*n)}
- const lanes=[0,1,2,3,4,5,6,7],out=[]
- for(let j=0;j<Math.min(5,2+Math.floor(row/18));j++){
-  out.push({l:lanes.splice(rnd(lanes.length),1)[0],k:rnd(6),c:P[rnd(P.length)]})
+ const key=session.seed+':'+row
+ if(trafficCache.has(key))return trafficCache.get(key)
+ let seed=(session.seed^Math.imul(row,0x9e3779b1))>>>0
+ function rnd(n){
+  seed=(Math.imul(seed,1664525)+1013904223)>>>0
+  return Math.floor(seed/4294967296*n)
  }
+ const lanes=[0,1,2,3,4,5,6,7],types=[0,1,2,3,4,5],out=[]
+ const count=Math.min(6,2+rnd(3)+Math.floor(row/14))
+ const pick=pool=>pool.splice(rnd(pool.length),1)[0]
+ for(let j=0;j<count;j++){
+  const m=60*row-18+(j+rnd(100)/100)*36/count
+  out.push({m,l:pick(lanes),k:pick(types),c:P[rnd(P.length)]})
+ }
+ if(trafficCache.size>256)trafficCache.clear()
+ trafficCache.set(key,out)
  return out
 }
 function simulate(dt){
@@ -827,11 +859,11 @@ function simulate(dt){
  for(const p of session.players){
   if(!p.h)continue
   p.m+=pace(p)*dt/3.6;p.shield=Math.max(0,p.shield-dt)
-  const row=Math.round(p.m/46)
+  const row=Math.round(p.m/60)
   if(row<1||p.shield>0)continue
   const obj=obstacles(row).find(o=>o.l===p.l)
   if(obj){
-   const delta=(row*46-p.m)*4
+   const delta=(obj.m-p.m)*4
    if(Math.abs(delta)<(T[obj.k][1]+52)*.29-2){p.h--;p.shield=1.15;p.g=1}
   }
  }
@@ -870,10 +902,10 @@ function paintRace(now){
   if(i===0||i===8)rect(i?'#ff3eae':'#32fcff',a-1,0,2,400)
   else for(let j=(distance*4)%40-40;j<400;j+=40)rect('#aea4ed99',a-.7,j,1.4,18)
  }
- for(let r=Math.max(1,Math.floor(distance/46));r<=Math.floor(distance/46)+3;r++){
-  const yy=309-(r*46-distance)*4
-  if(yy< -40||yy>440)continue
+ for(let r=Math.max(1,Math.floor(distance/60));r<=Math.floor(distance/60)+2;r++){
   for(const o of obstacles(r)){
+   const yy=309-(o.m-distance)*4
+   if(yy< -40||yy>440)continue
    x.save();x.translate(24+o.l*36,yy);x.scale(.58,.58);x.translate(-45,0)
    veh({...o,l:0,y:-T[o.k][1]/2})
    x.restore()
@@ -920,6 +952,33 @@ $('go').onclick=launch
 $('copyCode').onclick=async()=>{
  try{await navigator.clipboard.writeText(room);statusLine('Code copié.')}catch{statusLine('Code à communiquer · '+room)}
 }
+$('shareRoom').onclick=async()=>{
+ if(!/^https?:$/.test(location.protocol))return statusLine('Le lien nécessite un site en ligne. Communiquez le code '+room+'.')
+ const linkURL=new URL(location.href)
+ linkURL.hash='salon='+room
+ const url=linkURL.href
+ if(navigator.share){
+  try{await navigator.share({title:'Turbo Racer',text:'Rejoins mon salon Turbo Racer · '+room,url});return}
+  catch(e){if(e.name==='AbortError')return}
+ }
+ try{await navigator.clipboard.writeText(url);statusLine('Lien du salon copié. Envoyez-le aux pilotes.')}
+ catch{
+  const field=$('inviteURL')
+  field.value=url;field.hidden=false;field.focus();field.select()
+  statusLine('Copiez le lien ci-dessus pour inviter les pilotes.')
+ }
+}
+function openInvitation(){
+ const match=/^#salon=([A-Z2-9]{6})$/i.exec(location.hash)
+ if(!match||peer||on||paused||playing||$('help').open||$('dlg').open)return
+ $('pin').value=match[1].toUpperCase()
+ dialog.classList.add('invite')
+ if(!dialog.open)dialog.showModal()
+ statusLine('Salon '+$('pin').value+' · Choisissez votre pseudo et touchez Rejoindre.')
+ $('nick').focus()
+}
+$('nick').onkeydown=e=>{if(e.key==='Enter'&&dialog.classList.contains('invite')&&!$('join').disabled){e.preventDefault();$('join').click()}}
+window.addEventListener('hashchange',openInvitation)
 dialog.oncancel=e=>{e.preventDefault();exitRoom()}
 window.addEventListener('pagehide',()=>{if(peer)exitRoom()})
 function podium(sorted){
@@ -942,5 +1001,6 @@ function podium(sorted){
 }
 
 selectMode(true)
+openInvitation()
 if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js')
 </script></html>

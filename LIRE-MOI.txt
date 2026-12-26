@@ -7,14 +7,14 @@ Après le premier chargement et la mise en cache, les trois modes solo sont disp
 
 PILOTAGE
 ← et → changent de voie. ↑ monte un rapport, ↓ rétrograde.
-Sur écran tactile, poussez le levier de gauche et utilisez les deux demi-volants de droite.
+Sur écran tactile, utilisez les deux demi-volants aux extrémités et poussez le levier au centre. En rallye, le bouton 4×4 se trouve entre la direction gauche et le levier.
 En rallye, maintenez Ctrl ou le bouton 4×4 pour traverser l’eau et la boue. W permet de franchir les troncs et les véhicules.
 
 EN LIGNE
 Chaque participant ouvre la même version du jeu et sélectionne « En ligne ».
 1. Le créateur saisit son pseudo et choisit « Créer un salon ».
-2. Il touche le code à six caractères pour le copier et le communique aux autres pilotes.
-3. Chaque invité saisit son pseudo et le code puis touche « Rejoindre ».
+2. Il touche « Partager le lien du salon » pour envoyer une invitation ou copier le lien. Le code à six caractères reste disponible séparément.
+3. Chaque invité ouvre le lien, choisit son pseudo et touche « Rejoindre ». Le code est prérempli. Sans lien, il peut saisir le code manuellement. Tous les pilotes doivent utiliser la même mise à jour.
 4. Le créateur lance le départ pour deux à huit pilotes. Aucun nouveau pilote ne peut entrer après le départ. Pour changer le groupe, créez un nouveau salon.
 
 Chaque pilote dispose de cinq vies. Les voitures des autres pilotes ne provoquent pas de choc. Chaque collision avec le trafic coûte un cœur et ramène en première. Une courte protection suit le choc. Un trait blanc repère votre voiture. Les pilotes éloignés peuvent sortir du champ de vision.
