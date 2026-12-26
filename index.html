@@ -146,9 +146,44 @@ footer.rally #lever #rail{width:52%}
 #salon.invite #create{display:none}
 #salon.invite #join{background:#65ffff;color:#100829}
 @media(max-width:360px),(max-height:420px){footer #lever small{display:none}footer #lever #rail{width:48%}}
+#liveBoard,.racing nav{display:none}
+.racing #liveBoard{display:block;grid-column:1;min-width:0;margin:6px 0;padding:7px;border-radius:12px;background:#100d29e8;border:1px solid #47366f;font:600 clamp(12px,1.6vh,17px) system-ui;font-variant-numeric:tabular-nums}
+#liveBoard h3{display:flex;justify-content:space-between;margin:0 3px 6px;font-size:.86em;letter-spacing:.08em;color:#d9ceff}
+#liveBoard em{color:#69ffe1;font-style:normal}
+#positions{display:grid;grid-template-columns:1fr;gap:3px}
+.pilotRow{display:grid;grid-template-columns:1.6em minmax(0,1fr) auto 3.4em;align-items:center;padding:4px 5px;background:#1a1638;border-radius:6px;gap:4px}
+.pilotRow span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pilotRow span:first-child{color:#b4a9d8;text-align:center}
+.pilotRow span:last-child{text-align:right;color:#ff88b4}
+.pilotRow.local{background:#283058;box-shadow:inset 0 0 0 1px #5effef}
+.pilotRow.finished span:last-child{color:#c1b6d2}
+@media (max-aspect-ratio:11/10),(max-height:740px){
+ #positions{grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 6px}
+ .racing #liveBoard{font-size:clamp(10px,2.95vw,14px);padding:4px}
+ .pilotRow{grid-template-columns:1em minmax(0,1fr) auto 2.25em;gap:3px;padding:2px}
+ #liveBoard h3{margin-bottom:3px}
+}
+@media (orientation:portrait),(max-aspect-ratio:11/10) and (min-height:601px){
+ main.racing{width:min(calc(var(--pw) - 14px),max(310px,calc((var(--ph) - 275px - var(--pad))*.75)),880px)}
+ .racing article{width:min(100%,max(160px,calc((var(--ph) - 265px - var(--pad))*.75)));margin:auto}
+}
+@media (orientation:portrait) and (max-height:680px){
+ .racing article{width:min(100%,max(150px,calc((var(--ph) - 311px)*.75)))}
+ .racing #liveBoard{font-size:10px;margin:3px 0}
+}
+@media (orientation:portrait) and (min-height:950px){
+ .racing article{width:min(100%,calc((var(--ph) - 310px - var(--pad))*.75))}
+}
+@media (orientation:landscape) and (max-height:740px){
+ .racing #liveBoard{margin:0;font-size:clamp(10px,1.5vw,13px)}
+ main.racing{row-gap:4px}
+ .racing section{display:flex;gap:2px;font-size:13px}
+ .racing section div{flex:auto;padding:2px 0}
+ .racing section small{font-size:8px;letter-spacing:0}
+}
 </style>
 <main><header><img src="icon-96.png" alt=""><strong>TURBO <i>RACER</i></strong><button id=sound>Son +</button><button id=info aria-label="Règles et scores">?</button><button id=pause aria-label="Pause">Ⅱ</button></header>
-<nav><button id=time>Chrono</button><button id=endless>Endurance</button><button id=tour>Rallye</button><button id="online">En ligne</button></nav>
+<nav><button id=time>Chrono</button><button id=endless>Endurance</button><button id=tour>Rallye</button><button id="online">En ligne</button></nav><div id="liveBoard" role="region" aria-label="Classement en direct"><h3>CLASSEMENT <em>● EN DIRECT</em></h3><div id="positions"></div></div>
 <section><div><small id=label>TEMPS</small><b id=clock></b></div><div><small id=unit>DISTANCE</small><span id=points></span></div><div><small>KM/H</small><span id=speed></span></div><div><small>RECORD</small><span id=record></span></div></section>
 <article><div id=strip hidden></div><button hidden id=wheel>Wheelie · W</button><canvas id=c width=900 height=1200></canvas><aside id=menu><h2 id=title></h2><p id=hint></p><button id=s>Démarrer</button></aside></article>
 <footer><button id=l aria-label="Gauche"><svg aria-hidden="true" viewBox="0 0 64 108"><path d="M58 9C-8 9 -8 99 58 99" stroke="#52faff" stroke-width="15" fill="none"/><path d="M58 9C-8 9 -8 99 58 99" stroke="#1b2351" stroke-width="11" fill="none"/><path d="M9 39L39 43Q44 31 60 31V77Q44 77 39 65L9 69Z" fill="#204772" stroke="#5afcff" stroke-width="2"/><path d="M31 46L21 54L31 62" fill="none" stroke="#abffff" stroke-width="4" stroke-linecap="round"/><path d="M54 46V62" stroke="#55e8ff" stroke-width="3"/></svg></button><button hidden id=drive aria-label="Maintenir pour activer le 4×4" aria-pressed="false">4×4</button><div id="lever" role="slider" aria-label="Levier de vitesse" aria-orientation="vertical" aria-valuemin="1" aria-valuemax="5" tabindex="0"><span><small>RAPPORT</small><b id=n>1</b></span><span id=rail><span id=knob>↕</span></span></div><button id=r aria-label="Droite"><svg aria-hidden="true" viewBox="0 0 64 108"><path d="M58 9C-8 9 -8 99 58 99" stroke="#52faff" stroke-width="15" fill="none"/><path d="M58 9C-8 9 -8 99 58 99" stroke="#1b2351" stroke-width="11" fill="none"/><path d="M9 39L39 43Q44 31 60 31V77Q44 77 39 65L9 69Z" fill="#204772" stroke="#5afcff" stroke-width="2"/><path d="M31 46L21 54L31 62" fill="none" stroke="#abffff" stroke-width="4" stroke-linecap="round"/><path d="M54 46V62" stroke="#55e8ff" stroke-width="3"/></svg></button></footer><address>© Cyrille de Chanteloup</address></main>
@@ -718,6 +753,7 @@ function roster(){
  statusLine(session.phase==='end'?'Victoire · '+sorted.filter(p=>!p.out&&p.m===sorted[0].m).map(p=>p.name).join(' et '):host?'Partagez le code et gardez cette fenêtre ouverte.':'En attente du départ…')
 }
 function exitRoom(error=''){
+ racePanel.classList.remove('racing')
  $('inviteURL').hidden=true
  if(!error){
   dialog.classList.remove('invite')
@@ -738,9 +774,40 @@ function exitRoom(error=''){
  if(error){if(!dialog.open)dialog.showModal();statusLine(error)}
  else dialog.close()
 }
+const racePanel=document.querySelector('main')
+const standings=$('positions')
+let lastBoard=-Infinity
+function showRanking(order,now){
+ if(now-lastBoard<80)return
+ lastBoard=now
+ while(standings.children.length<order.length){
+  const line=document.createElement('div')
+  for(let n=0;n<4;n++)line.append(document.createElement('span'))
+  standings.append(line)
+ }
+ order.forEach((p,index)=>{
+  const row=standings.children[index]
+  const [rank,name,metres,hearts]=row.children
+  if(row.dataset.driver!==String(p.id)||row.dataset.state!==String(p.out)+Boolean(p.h)){
+   row.dataset.driver=p.id
+   row.dataset.state=String(p.out)+Boolean(p.h)
+   row.className='pilotRow'+(p.id===selfID?' local':'')+(p.h?'':' finished')
+   rank.textContent=p.out?'–':index+1
+   name.textContent=p.name
+   name.title=p.name+(p.id===selfID?' (vous)':'')
+   name.style.color=palette[p.id]
+  }
+  const m=Math.floor(p.m)+' m',h=p.out?'Ab.':p.h+' ♥'
+  if(metres.textContent!==m)metres.textContent=m
+  if(hearts.textContent!==h){
+   hearts.textContent=h
+   hearts.setAttribute('aria-label',p.out?'Abandon':p.h+' vies restantes')
+  }
+ })
+}
 function startView(){
  if(playing)return
- visual.clear();playing=true;dialog.close();$('drive').hidden=true;driveButton.parentElement.classList.remove('rally');$('wheel').hidden=true;$('menu').hidden=true
+ racePanel.classList.add('racing');standings.replaceChildren();lastBoard=-Infinity;showRanking(rows(),performance.now());visual.clear();playing=true;dialog.close();$('drive').hidden=true;driveButton.parentElement.classList.remove('rally');$('wheel').hidden=true;$('menu').hidden=true
  for(const el of document.querySelectorAll('nav button'))el.disabled=true
  $('pause').textContent='×';$('pause').setAttribute('aria-label','Quitter la course')
  $('info').disabled=true;$('label').textContent='RANG';$('unit').textContent='DISTANCE'
@@ -749,6 +816,7 @@ function startView(){
  previous=0;renderID=requestAnimationFrame(paintRace)
 }
 function stopView(){
+ racePanel.classList.remove('racing')
  playing=false;cancelAnimationFrame(renderID);releaseLever()
  if(!dialog.open)dialog.showModal()
  roster();dialog.scrollTop=0
@@ -889,6 +957,7 @@ function paintRace(now){
  if(!playing)return
  const dt=Math.min(.1,(now-previous)/1000);previous=now
  const order=rows(),me=order.find(p=>p.id===selfID)
+ showRanking(order,now)
  const focus=me.h?me:order.find(p=>p.h)||me
  for(const p of order){
   const v=visual.get(p.id)||{m:p.m,l:p.l}
