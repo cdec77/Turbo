@@ -1,0 +1,27 @@
+TURBO RACER  •  © Cyrille de Chanteloup
+
+INSTALLER
+Décompressez l’archive. Placez les fichiers ensemble à la racine d’un site statique HTTPS ou dans un même sous-dossier. Pour GitHub Pages, index.html doit se trouver à la racine du dossier publié. Aucune compilation ou clé personnelle n’est nécessaire.
+Ouvrez l’adresse du jeu. Sur iPhone et iPad, utilisez le menu de partage de Safari puis « Sur l’écran d’accueil ». Sur les navigateurs compatibles, utilisez le menu d’installation.
+Après le premier chargement et la mise en cache, les trois modes solo sont disponibles hors ligne. Une ouverture directe par fichier local ne permet pas l’installation de la PWA.
+
+PILOTAGE
+← et → changent de voie. ↑ monte un rapport, ↓ rétrograde.
+Sur écran tactile, poussez le levier de gauche et utilisez les deux demi-volants de droite.
+En rallye, maintenez Ctrl ou le bouton 4×4 pour traverser l’eau et la boue. W permet de franchir les troncs et les véhicules.
+
+EN LIGNE
+Chaque participant ouvre la même version du jeu et sélectionne « En ligne ».
+1. Le créateur saisit son pseudo et choisit « Créer un salon ».
+2. Il touche le code à six caractères pour le copier et le communique aux autres pilotes.
+3. Chaque invité saisit son pseudo et le code puis touche « Rejoindre ».
+4. Le créateur lance le départ pour deux à huit pilotes. Aucun nouveau pilote ne peut entrer après le départ. Pour changer le groupe, créez un nouveau salon.
+
+Chaque pilote dispose de cinq vies. Les voitures des autres pilotes ne provoquent pas de choc. Chaque collision avec le trafic coûte un cœur et ramène en première. Une courte protection suit le choc. Un trait blanc repère votre voiture. Les pilotes éloignés peuvent sortir du champ de vision.
+Une fois éliminé, restez dans la partie pour suivre les autres. Le classement commun apparaît après la dernière élimination. La plus longue distance gagne. Les égalités sont départagées au centimètre, puis signalées ex æquo. Un abandon ne peut pas gagner.
+Le créateur peut relancer une partie avec les joueurs encore présents.
+
+RÉSEAU
+Les salons utilisent PeerJS 1.5.5 et WebRTC. Le service public de signalisation PeerJS met les appareils en relation. La disponibilité du service et les restrictions de certains réseaux peuvent empêcher une connexion. Utilisez un pseudonyme et partagez le code uniquement avec des personnes de confiance. Les pairs WebRTC peuvent connaître votre adresse IP.
+Le créateur arbitre les déplacements, les collisions et les résultats. Gardez son écran actif et le jeu au premier plan. La fermeture de son onglet pendant la course interrompt le salon. Aucune sauvegarde en ligne des parties. Le jeu est prévu pour des parties amicales.
+Le code JavaScript et les icônes sont inclus. La licence de PeerJS figure dans PeerJS-LICENSE.txt.
